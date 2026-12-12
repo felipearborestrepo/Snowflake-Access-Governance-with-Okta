@@ -59,10 +59,7 @@ One group per access level, with one test user each.
 
 | | | |
 |---|---|---|
-| ![Analyst group](<img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/3e350f8d-19df-421d-a46b-6edaf40e6407" />
-) | ![Engineer group](<img width="1693" height="710" alt="Screenshot 2026-12-11 at 14 18 32" src="https://github.com/user-attachments/assets/19605008-2be0-4779-a5a4-4d3c5834639e" />
-) | ![Admin group](<img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/916c704c-4695-45e4-96aa-a8ec1acbb0e2" />
-) |
+| ![Analyst group](<img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/3e350f8d-19df-421d-a46b-6edaf40e6407" />) | ![Engineer group](<img width="1693" height="710" alt="Screenshot 2026-12-11 at 14 18 32" src="https://github.com/user-attachments/assets/19605008-2be0-4779-a5a4-4d3c5834639e" />) | ![Admin group](<img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/916c704c-4695-45e4-96aa-a8ec1acbb0e2" />) |
 
 ### 2. Build the data and roles in Snowflake
 Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
