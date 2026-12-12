@@ -55,8 +55,7 @@ flowchart LR
 ## Build walkthrough
 
 ### 1. Create the Okta groups
-
-## One group per access level, with one test user each.
+One group per access level, with one test user each.
 
 <img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/0a7cdf6a-8267-467d-b4a4-91035b675a84" />
 
@@ -65,8 +64,7 @@ flowchart LR
 <img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/4ea57566-e889-47e0-80e1-1fdc8d75fbce" />
 
 ### 2. Build the data and roles in Snowflake
-
-## Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
+Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
 
 <img width="491" height="596" alt="Screenshot 2026-12-11 at 14 26 39" src="https://github.com/user-attachments/assets/a998f832-f565-49f0-ac25-625d7e732cfc" />
 
@@ -75,8 +73,7 @@ flowchart LR
 <img width="1863" height="701" alt="Screenshot 2026-12-11 at 14 33 04" src="https://github.com/user-attachments/assets/9d725906-8586-4677-94cf-586ac57bc52b" />
 
 ### 3. Add the Snowflake app in Okta (SAML)
-
-## Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the username to the Okta username so both systems identify users the same way.
+Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the username to the Okta username so both systems identify users the same way.
 
 <img width="1243" height="490" alt="Screenshot 2026-12-11 at 14 39 03" src="https://github.com/user-attachments/assets/917e9cb5-2568-4f4c-9e3b-c11354abc0cd" />
 
@@ -98,14 +95,13 @@ flowchart LR
 <img width="1521" height="719" alt="Screenshot 2026-12-11 at 15 26 48" src="https://github.com/user-attachments/assets/5db3ab33-7e31-4cbb-be71-b5dcf47b75f6" />
 
 ### 5. Assign the groups and turn on provisioning (SCIM)
-
-## Okta connects with a SCIM token issued to the least-privilege `OKTA_PROVISIONER` role, and is allowed to create, update and deactivate users.
+Okta connects with a SCIM token issued to the least-privilege `OKTA_PROVISIONER` role, and is allowed to create, update and deactivate users.
 
 <img width="1151" height="788" alt="Screenshot 2026-12-11 at 15 30 50" src="https://github.com/user-attachments/assets/55565ff0-1fa4-4910-90e4-a9f66f40d31f" />
 
 <img width="1200" height="806" alt="Screenshot 2026-12-11 at 15 31 16" src="https://github.com/user-attachments/assets/0d318da7-63bb-4901-a278-92899f39c0ae" />
 
-## The SCIM integration in Snowflake runs as its own role that can only create users and roles, nothing else. (The generated token is never shown or stored in this repo.)
+## Created a least-privilege OKTA_PROVISIONER role and a SCIM integration so Okta can create, update and disable Snowflake users, then generated the access token that connects Okta to Snowflake.
 
 <img width="1916" height="794" alt="Screenshot 2026-12-11 at 14 34 10" src="https://github.com/user-attachments/assets/635b31cf-8fbf-4e2f-bdda-7159014da210" />
 
