@@ -57,83 +57,108 @@ flowchart LR
 ### 1. Create the Okta groups
 One group per access level, with one test user each.
 
-| | | |
-|---|---|---|
-| ![Analyst group](<img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/3e350f8d-19df-421d-a46b-6edaf40e6407" />) | ![Engineer group](<img width="1693" height="710" alt="Screenshot 2026-12-11 at 14 18 32" src="https://github.com/user-attachments/assets/19605008-2be0-4779-a5a4-4d3c5834639e" />) | ![Admin group](<img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/916c704c-4695-45e4-96aa-a8ec1acbb0e2" />) |
+<img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/0a7cdf6a-8267-467d-b4a4-91035b675a84" />
+
+<img width="1693" height="710" alt="Screenshot 2026-12-11 at 14 18 32" src="https://github.com/user-attachments/assets/159da556-a95e-43ae-9721-e560877459d9" />
+
+<img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/4ea57566-e889-47e0-80e1-1fdc8d75fbce" />
 
 ### 2. Build the data and roles in Snowflake
 Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
 
-![Setup objects](screenshots/04-snowflake-setup-objects.png)
-![Role hierarchy](screenshots/05-snowflake-role-hierarchy.png)
+<img width="491" height="596" alt="Screenshot 2026-12-11 at 14 26 39" src="https://github.com/user-attachments/assets/a998f832-f565-49f0-ac25-625d7e732cfc" />
+
+<img width="1910" height="970" alt="Screenshot 2026-12-11 at 14 30 34" src="https://github.com/user-attachments/assets/cf527555-65df-4b24-9ada-7a6ad17056d8" />
+
+<img width="1863" height="701" alt="Screenshot 2026-12-11 at 14 33 04" src="https://github.com/user-attachments/assets/9d725906-8586-4677-94cf-586ac57bc52b" />
 
 ### 3. Add the Snowflake app in Okta (SAML)
 Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the username to the Okta username so both systems identify users the same way.
 
-| | |
-|---|---|
-| ![Browse catalog](screenshots/06-okta-browse-catalog.png) | ![Add Snowflake](screenshots/07-okta-add-snowflake-app.png) |
-| ![SAML selected](screenshots/08-okta-saml-selected.png) | ![Username format](screenshots/09-okta-username-format.png) |
+<img width="1243" height="490" alt="Screenshot 2026-12-11 at 14 39 03" src="https://github.com/user-attachments/assets/917e9cb5-2568-4f4c-9e3b-c11354abc0cd" />
 
-![SAML metadata](screenshots/10-okta-saml-metadata.png)
+<img width="1564" height="542" alt="Screenshot 2026-12-11 at 14 39 59" src="https://github.com/user-attachments/assets/420f7c8c-6d9b-46c3-8fe3-e3b560c51485" />
+
+<img width="1207" height="759" alt="Screenshot 2026-12-11 at 14 41 29" src="https://github.com/user-attachments/assets/e3f0d88f-a0e1-4ff4-b558-52dddfc693d5" />
+
+<img width="1358" height="547" alt="Screenshot 2026-12-11 at 14 44 38" src="https://github.com/user-attachments/assets/611d1e98-88c8-49c4-8ebb-a12796e736f4" />
+
+<img width="754" height="600" alt="Screenshot 2026-12-11 at 14 45 09" src="https://github.com/user-attachments/assets/746a4839-f4eb-4095-855e-4cac81ccd55e" />
+
 
 ### 4. Create the SAML integration in Snowflake
-![SAML integration](screenshots/11-snowflake-saml-integration.png)
+
+<img width="1653" height="896" alt="Screenshot 2026-12-11 at 14 55 34" src="https://github.com/user-attachments/assets/d9546320-c890-450a-a1c9-5e6b4980ec41" />
+
+<img width="1240" height="780" alt="Screenshot 2026-12-11 at 14 56 03" src="https://github.com/user-attachments/assets/e3fcc00b-5c24-4c7a-96c2-b192d1357271" />
+
+<img width="1521" height="719" alt="Screenshot 2026-12-11 at 15 26 48" src="https://github.com/user-attachments/assets/5db3ab33-7e31-4cbb-be71-b5dcf47b75f6" />
 
 ### 5. Assign the groups and turn on provisioning (SCIM)
 Okta connects with a SCIM token issued to the least-privilege `OKTA_PROVISIONER` role, and is allowed to create, update and deactivate users.
 
-| | |
-|---|---|
-| ![Group assignments](screenshots/12-okta-group-assignments.png) | ![User assignments](screenshots/13-okta-user-assignments.png) |
-| ![SCIM verified](screenshots/14-okta-scim-verified.png) | ![Provisioning settings](screenshots/15-okta-provisioning-settings.png) |
+<img width="1151" height="788" alt="Screenshot 2026-12-11 at 15 30 50" src="https://github.com/user-attachments/assets/55565ff0-1fa4-4910-90e4-a9f66f40d31f" />
+
+<img width="1200" height="806" alt="Screenshot 2026-12-11 at 15 31 16" src="https://github.com/user-attachments/assets/0d318da7-63bb-4901-a278-92899f39c0ae" />
+
+<img width="1916" height="794" alt="Screenshot 2026-12-11 at 14 34 10" src="https://github.com/user-attachments/assets/635b31cf-8fbf-4e2f-bdda-7159014da210" />
+
+<img width="1142" height="703" alt="Screenshot 2026-12-11 at 15 38 50" src="https://github.com/user-attachments/assets/7eff1be2-1d79-4f6e-84ba-eb255c155463" />
+
+<img width="1302" height="719" alt="Screenshot 2026-12-11 at 15 40 04" src="https://github.com/user-attachments/assets/2bcf8389-059a-4a08-8639-21fe58833701" />
 
 ### 6. Okta creates the users automatically
 Nobody ran `CREATE USER`. Okta created Ana, Eli and Pat.
 
-![Users created by SCIM](screenshots/16-scim-users-created.png)
+<img width="1902" height="811" alt="Screenshot 2026-12-11 at 15 43 17" src="https://github.com/user-attachments/assets/8daa3986-0bee-4910-9a38-3e842726073c" />
 
 ### 7. Push groups as Snowflake roles
 Each Okta group became a Snowflake role owned by `OKTA_PROVISIONER`. Note `granted_by = OKTA_PROVISIONER`: Okta granted Ana's access, not a person.
 
-![Push groups](screenshots/17-okta-push-groups-active.png)
-![Okta roles in Snowflake](screenshots/18-okta-roles-in-snowflake.png)
-![Role granted by Okta](screenshots/19-role-granted-by-okta.png)
+<img width="1206" height="809" alt="Screenshot 2026-12-11 at 15 45 00" src="https://github.com/user-attachments/assets/91e4608d-059c-42c4-8a3e-36f67ddbecd9" />
+
+<img width="1861" height="830" alt="Screenshot 2026-12-11 at 15 45 45" src="https://github.com/user-attachments/assets/30bbac4a-447c-4071-8700-ac791f74a8d8" />
+
+<img width="1859" height="662" alt="Screenshot 2026-12-11 at 15 46 50" src="https://github.com/user-attachments/assets/88d3a3cf-e5a6-47a8-bdbe-07f85fbe816a" />
 
 ### 8. Prove least privilege
 **Ana (analyst)** signs in from her Okta dashboard and is blocked from the raw schema.
 
-| | |
-|---|---|
-| ![Ana Okta dashboard](screenshots/20-ana-okta-dashboard.png) | ![Ana signed in](screenshots/21-ana-signed-in-snowflake.png) |
+<img width="1916" height="522" alt="Screenshot 2026-12-11 at 15 49 47" src="https://github.com/user-attachments/assets/0f6b2e11-0f6c-4a33-9acb-0c3e036e2bbb" />
 
-![Analyst denied raw](screenshots/22-analyst-denied-raw.png)
+<img width="1701" height="766" alt="Screenshot 2026-12-11 at 15 51 49" src="https://github.com/user-attachments/assets/a1091bf7-83b0-404e-9f93-bfd54f74384e" />
+
+<img width="1007" height="592" alt="Screenshot 2026-12-11 at 15 52 44" src="https://github.com/user-attachments/assets/78471842-97c3-4265-899e-0fa648880e19" />
+
+<img width="1293" height="736" alt="Screenshot 2026-12-11 at 15 53 46" src="https://github.com/user-attachments/assets/09894459-7718-4b22-8b3b-b91e2de29204" />
 
 **Eli (engineer)** signs in the same way and can write to the raw schema.
 
-| | |
-|---|---|
-| ![Eli Okta dashboard](screenshots/23-eli-okta-dashboard.png) | ![Engineer write](screenshots/24-engineer-write-raw.png) |
+<img width="1362" height="586" alt="Screenshot 2026-12-11 at 15 55 30" src="https://github.com/user-attachments/assets/c74a49ce-faf4-439a-a45c-bcf48e0a6de7" />
+
+<img width="1369" height="662" alt="Screenshot 2026-12-11 at 15 56 46" src="https://github.com/user-attachments/assets/09afaf04-cb94-4ba4-a64c-55f6687a487c" />
 
 ### 9. Mover: Ana changes teams in Okta
 Moved Ana from `OKTA_ANALYST_READ` to `OKTA_DATA_ENGINEER` in Okta only. Snowflake updated her roles automatically.
 
-| | |
-|---|---|
-| ![Removed from analyst](screenshots/25-mover-removed-from-analyst.png) | ![Added to engineer](screenshots/26-mover-added-to-engineer.png) |
+<img width="1182" height="661" alt="Screenshot 2026-12-11 at 16 05 23" src="https://github.com/user-attachments/assets/1660ef7b-18d3-41de-ade6-36858971b40c" />
 
-![Mover Snowflake updated](screenshots/27-mover-snowflake-updated.png)
+<img width="1200" height="687" alt="Screenshot 2026-12-11 at 16 08 36" src="https://github.com/user-attachments/assets/18cbf03c-3e80-49b6-a7aa-9644a2d78bae" />
+
+<img width="1838" height="758" alt="Screenshot 2026-12-11 at 16 09 28" src="https://github.com/user-attachments/assets/f54498d5-d43f-42aa-9cba-526259a10a19" />
 
 ### 10. Leaver: Eli is deactivated in Okta
 Deactivating Eli in Okta disabled his Snowflake user automatically.
 
-![Leaver disabled](screenshots/28-leaver-disabled.png)
+<img width="1181" height="673" alt="Screenshot 2026-12-11 at 16 11 39" src="https://github.com/user-attachments/assets/2ec285db-b5e3-4cb8-ac82-04ad8ac04cb7" />
+
+<img width="1851" height="717" alt="Screenshot 2026-12-11 at 16 15 22" src="https://github.com/user-attachments/assets/bde241fe-d2b8-42a5-baee-f03022707fa7" />
 
 ### 11. Access review
 
 | Review | What it shows |
 |---|---|
-| ![Who has what](screenshots/29-review-who-has-what.png) | **Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state. |
+| ![Who has what](<img width="1363" height="715" alt="Screenshot 2026-12-11 at 22 16 47" src="https://github.com/user-attachments/assets/dbe10df9-b80e-4bba-8cf2-20702f87b9ca" />) | **Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state. |
 | ![One-off grants](screenshots/30-review-one-off-grants.png) | **One-off grants outside Okta:** only the break-glass admin. Every other user's access comes from Okta. |
 | ![Stale accounts](screenshots/31-review-stale-accounts.png) | **Stale accounts:** Pat has never signed in, so he's flagged for review. |
 | ![ACCOUNTADMIN holders](screenshots/32-review-accountadmin.png) | **ACCOUNTADMIN holders:** only the break-glass admin. |
