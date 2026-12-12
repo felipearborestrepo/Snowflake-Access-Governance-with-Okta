@@ -79,7 +79,7 @@ Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the usern
 
 <img width="1564" height="542" alt="Screenshot 2026-12-11 at 14 39 59" src="https://github.com/user-attachments/assets/420f7c8c-6d9b-46c3-8fe3-e3b560c51485" />
 
-<img width="1207" height="759" alt="Screenshot 2026-12-11 at 14 41 29" src="https://github.com/user-attachments/assets/e3f0d88f-a0e1-4ff4-b558-52dddfc693d5" />
+<img width="1123" height="642" alt="Screenshot 2026-12-11 at 23 46 46" src="https://github.com/user-attachments/assets/8d2a488d-70d8-4c6f-a566-a9edf7a8e14b" />
 
 <img width="1358" height="547" alt="Screenshot 2026-12-11 at 14 44 38" src="https://github.com/user-attachments/assets/611d1e98-88c8-49c4-8ebb-a12796e736f4" />
 
