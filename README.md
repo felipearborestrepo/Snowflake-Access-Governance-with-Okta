@@ -55,7 +55,8 @@ flowchart LR
 ## Build walkthrough
 
 ### 1. Create the Okta groups
-One group per access level, with one test user each.
+
+## One group per access level, with one test user each.
 
 <img width="1675" height="704" alt="Screenshot 2026-12-11 at 14 17 22" src="https://github.com/user-attachments/assets/0a7cdf6a-8267-467d-b4a4-91035b675a84" />
 
@@ -64,7 +65,8 @@ One group per access level, with one test user each.
 <img width="1688" height="690" alt="Screenshot 2026-12-11 at 14 19 27" src="https://github.com/user-attachments/assets/4ea57566-e889-47e0-80e1-1fdc8d75fbce" />
 
 ### 2. Build the data and roles in Snowflake
-Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
+
+## Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fake sample data, and least-privilege functional roles.
 
 <img width="491" height="596" alt="Screenshot 2026-12-11 at 14 26 39" src="https://github.com/user-attachments/assets/a998f832-f565-49f0-ac25-625d7e732cfc" />
 
@@ -73,7 +75,8 @@ Two warehouses, an `ANALYTICS` database with `RAW` and `CURATED` schemas and fak
 <img width="1863" height="701" alt="Screenshot 2026-12-11 at 14 33 04" src="https://github.com/user-attachments/assets/9d725906-8586-4677-94cf-586ac57bc52b" />
 
 ### 3. Add the Snowflake app in Okta (SAML)
-Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the username to the Okta username so both systems identify users the same way.
+
+## Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the username to the Okta username so both systems identify users the same way.
 
 <img width="1243" height="490" alt="Screenshot 2026-12-11 at 14 39 03" src="https://github.com/user-attachments/assets/917e9cb5-2568-4f4c-9e3b-c11354abc0cd" />
 
@@ -95,11 +98,14 @@ Added the Snowflake app from the Okta catalog, chose SAML 2.0, and set the usern
 <img width="1521" height="719" alt="Screenshot 2026-12-11 at 15 26 48" src="https://github.com/user-attachments/assets/5db3ab33-7e31-4cbb-be71-b5dcf47b75f6" />
 
 ### 5. Assign the groups and turn on provisioning (SCIM)
-Okta connects with a SCIM token issued to the least-privilege `OKTA_PROVISIONER` role, and is allowed to create, update and deactivate users.
+
+## Okta connects with a SCIM token issued to the least-privilege `OKTA_PROVISIONER` role, and is allowed to create, update and deactivate users.
 
 <img width="1151" height="788" alt="Screenshot 2026-12-11 at 15 30 50" src="https://github.com/user-attachments/assets/55565ff0-1fa4-4910-90e4-a9f66f40d31f" />
 
 <img width="1200" height="806" alt="Screenshot 2026-12-11 at 15 31 16" src="https://github.com/user-attachments/assets/0d318da7-63bb-4901-a278-92899f39c0ae" />
+
+## The SCIM integration in Snowflake runs as its own role that can only create users and roles, nothing else. (The generated token is never shown or stored in this repo.)
 
 <img width="1916" height="794" alt="Screenshot 2026-12-11 at 14 34 10" src="https://github.com/user-attachments/assets/635b31cf-8fbf-4e2f-bdda-7159014da210" />
 
@@ -122,7 +128,8 @@ Each Okta group became a Snowflake role owned by `OKTA_PROVISIONER`. Note `grant
 <img width="1859" height="662" alt="Screenshot 2026-12-11 at 15 46 50" src="https://github.com/user-attachments/assets/88d3a3cf-e5a6-47a8-bdbe-07f85fbe816a" />
 
 ### 8. Prove least privilege
-**Ana (analyst)** signs in from her Okta dashboard and is blocked from the raw schema.
+
+## Ana (analyst)** signs in from her Okta dashboard and is blocked from the raw schema.
 
 <img width="1916" height="522" alt="Screenshot 2026-12-11 at 15 49 47" src="https://github.com/user-attachments/assets/0f6b2e11-0f6c-4a33-9acb-0c3e036e2bbb" />
 
@@ -132,7 +139,7 @@ Each Okta group became a Snowflake role owned by `OKTA_PROVISIONER`. Note `grant
 
 <img width="1293" height="736" alt="Screenshot 2026-12-11 at 15 53 46" src="https://github.com/user-attachments/assets/09894459-7718-4b22-8b3b-b91e2de29204" />
 
-**Eli (engineer)** signs in the same way and can write to the raw schema.
+## Eli (engineer)** signs in the same way and can write to the raw schema.
 
 <img width="1362" height="586" alt="Screenshot 2026-12-11 at 15 55 30" src="https://github.com/user-attachments/assets/c74a49ce-faf4-439a-a45c-bcf48e0a6de7" />
 
@@ -156,19 +163,19 @@ Deactivating Eli in Okta disabled his Snowflake user automatically.
 
 ### 11. Access review
 
-**Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state.
+## Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state.
 
 <img width="1363" height="715" alt="Screenshot 2026-12-11 at 22 16 47" src="https://github.com/user-attachments/assets/dbe10df9-b80e-4bba-8cf2-20702f87b9ca" />
 
-**One-off grants outside Okta:** only the break-glass admin. Every other user's access comes from Okta.
+## One-off grants outside Okta:** only the break-glass admin. Every other user's access comes from Okta.
 
 <img width="1465" height="777" alt="Screenshot 2026-12-11 at 22 17 48" src="https://github.com/user-attachments/assets/e3796fa2-0bb5-4869-9b1d-973282e233f1" />
 
-**Stale accounts:** Pat has never signed in, so he's flagged for review.
+## Stale accounts:** Pat has never signed in, so he's flagged for review.
 
 <img width="1526" height="813" alt="Screenshot 2026-12-11 at 22 18 16" src="https://github.com/user-attachments/assets/6b1d3442-f11c-4ce6-b349-753257c3f74f" />
 
-**ACCOUNTADMIN holders:** only the break-glass admin.
+## ACCOUNTADMIN holders:** only the break-glass admin.
 
 <img width="1431" height="716" alt="Screenshot 2026-12-11 at 22 19 45" src="https://github.com/user-attachments/assets/17d81312-88bd-4078-ace7-7835fb17bcb9" />
 
