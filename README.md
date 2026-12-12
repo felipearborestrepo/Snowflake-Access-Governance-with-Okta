@@ -156,12 +156,21 @@ Deactivating Eli in Okta disabled his Snowflake user automatically.
 
 ### 11. Access review
 
-| Review | What it shows |
-|---|---|
-| ![Who has what](<img width="1363" height="715" alt="Screenshot 2026-12-11 at 22 16 47" src="https://github.com/user-attachments/assets/dbe10df9-b80e-4bba-8cf2-20702f87b9ca" />) | **Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state. |
-| ![One-off grants](screenshots/30-review-one-off-grants.png) | **One-off grants outside Okta:** only the break-glass admin. Every other user's access comes from Okta. |
-| ![Stale accounts](screenshots/31-review-stale-accounts.png) | **Stale accounts:** Pat has never signed in, so he's flagged for review. |
-| ![ACCOUNTADMIN holders](screenshots/32-review-accountadmin.png) | **ACCOUNTADMIN holders:** only the break-glass admin. |
+**Who has which role**, including inherited roles. Ana still shows her old analyst role because Account Usage views lag by up to about 2 hours. The real-time check in step 9 shows the correct state.
+
+<img width="1363" height="715" alt="Screenshot 2026-12-11 at 22 16 47" src="https://github.com/user-attachments/assets/dbe10df9-b80e-4bba-8cf2-20702f87b9ca" />
+
+**One-off grants outside Okta:** only the break-glass admin. Every other user's access comes from Okta.
+
+<img width="1465" height="777" alt="Screenshot 2026-12-11 at 22 17 48" src="https://github.com/user-attachments/assets/e3796fa2-0bb5-4869-9b1d-973282e233f1" />
+
+**Stale accounts:** Pat has never signed in, so he's flagged for review.
+
+<img width="1526" height="813" alt="Screenshot 2026-12-11 at 22 18 16" src="https://github.com/user-attachments/assets/6b1d3442-f11c-4ce6-b349-753257c3f74f" />
+
+**ACCOUNTADMIN holders:** only the break-glass admin.
+
+<img width="1431" height="716" alt="Screenshot 2026-12-11 at 22 19 45" src="https://github.com/user-attachments/assets/17d81312-88bd-4078-ace7-7835fb17bcb9" />
 
 ## Repository structure
 
